@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embilta Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="campaign-container">
+        <h1>Embilta Admin</h1>
+        <p>Sign in to manage campaign requests.</p>
+
+        <form id="adminLoginForm" class="campaign-form">
+            <label>Email Address</label>
+            <input type="email" id="adminEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="adminPassword" required>
+
+            <button type="submit">Sign In</button>
+
+            <p id="loginMessage"></p>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embilta Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <h2>EMBILTA<span>.</span></h2>
+                <p>ADVERTISING PLATFORM</p>
+            </div>
+
+            <nav>
+                <a href="admin-dashboard.html" class="active">
+                    Overview
+                </a>
+                <a href="#campaigns">
+                    Campaign Requests
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Administrator</p>
+                <button id="logoutButton">Log Out</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <p>WORKSPACE / OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <span class="admin-status">● System Online</span>
+            </header>
+
+            <section class="admin-welcome">
+                <h2>Welcome back, Founder.</h2>
+                <p>Manage your advertising campaigns from one place.</p>
+            </section>
+
+            <section class="admin-stats">
+                <article class="stat-card">
+                    <p>Total Requests</p>
+                    <h2 id="totalRequests">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Pending Requests</p>
+                    <h2 id="pendingRequests">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Approved Campaigns</p>
+                    <h2 id="approvedRequests">0</h2>
+                </article>
+            </section>
+
+            <section class="admin-campaigns" id="campaigns">
+                <div class="section-heading">
+                    <div>
+                        <p>MANAGEMENT</p>
+                        <h2>Campaign Requests</h2>
+                    </div>
+                    <span id="requestCount">Loading...</span>
+                    <button id="refreshButton">Refresh Requests</button>
+                </div>
+
+                <input
+    type="text"
+    id="campaignSearch"
+    placeholder="Search by customer, business, or phone..."
+>
+
+<select id="statusFilter">
+    <option value="all">All Campaigns</option>
+    <option value="pending">Pending</option>
+    <option value="reviewing">Reviewing</option>
+    <option value="approved">Approved</option>
+    <option value="rejected">Rejected</option>
+    <option value="completed">Completed</option>
+</select>
+>
+                <div id="campaignList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="admin-dashboard.js"></script>
+
+
+
+
+</body>
+</html>
