@@ -4,52 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
     <title>Start a Campaign | Embilta</title>
     <link rel="stylesheet" href="style.css">
+
     <style>
         .campaign-page {
-            max-width: 850px;
-            margin: 70px auto;
+            max-width: 900px;
+            margin: 45px auto 80px;
             padding: 0 25px;
         }
 
+        .campaign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-link {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
         .campaign-heading {
-            text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 35px;
         }
 
         .campaign-heading h1 {
-            font-size: 42px;
-            margin: 15px 0;
+            font-size: clamp(32px, 5vw, 44px);
+            margin: 12px 0;
         }
 
         .campaign-heading p {
             color: var(--muted);
+            font-size: 14px;
         }
 
         .campaign-form {
-            background: var(--surface);
-            padding: 40px;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
+            background: var(--panel);
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .form-section-title {
+            font-size: 17px;
+            margin: 8px 0 22px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 25px;
+            gap: 0 22px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 9px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .form-group label {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 650;
         }
 
         .form-group input,
@@ -59,9 +80,10 @@
             padding: 14px;
             background: #0b1120;
             border: 1px solid #30405a;
-            border-radius: 5px;
+            border-radius: 8px;
             color: white;
             font: inherit;
+            font-size: 13px;
             outline: none;
         }
 
@@ -73,7 +95,37 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 115px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #78869b;
+        }
+
+        .form-help {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .video-section {
+            background: rgba(214, 173, 96, 0.06);
+            border: 1px solid rgba(214, 173, 96, 0.2);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 5px 0 25px;
+        }
+
+        .video-section h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .video-section p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 17px;
         }
 
         .submit-campaign {
@@ -82,31 +134,46 @@
             background: var(--gold);
             color: #101827;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             font-weight: 800;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .submit-campaign:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
         }
 
         .form-note {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
             text-align: center;
-            margin-top: 18px;
+            margin-top: 17px;
         }
 
         @media (max-width: 600px) {
+            .campaign-header {
+                padding: 18px;
+            }
+
+            .campaign-page {
+                margin-top: 35px;
+                padding: 0 16px;
+            }
+
             .form-grid {
                 grid-template-columns: 1fr;
                 gap: 0;
             }
 
             .campaign-form {
-                padding: 25px 18px;
+                padding: 24px 18px;
             }
 
-            .campaign-heading h1 {
-                font-size: 32px;
+            .video-section {
+                padding: 17px;
             }
         }
     </style>
@@ -114,13 +181,13 @@
 
 <body>
 
-    <header class="navbar">
+    <header class="campaign-header">
         <a href="index.html" class="logo">
             <span class="logo-symbol">እ</span>
             <span>EMBILTA</span>
         </a>
 
-        <a href="index.html" class="nav-button">← Back Home</a>
+        <a href="index.html" class="back-link">← Back Home</a>
     </header>
 
     <main class="campaign-page">
@@ -132,6 +199,8 @@
         </div>
 
         <form class="campaign-form" id="campaignForm">
+
+            <h2 class="form-section-title">01. Business information</h2>
 
             <div class="form-grid">
 
@@ -180,9 +249,31 @@
 
             </div>
 
+            <h2 class="form-section-title">02. Your target audience</h2>
+
             <div class="form-group">
                 <label for="audience">Who do you want to reach?</label>
                 <textarea id="audience" placeholder="Describe your target customers, location, age group or interests..." required></textarea>
+            </div>
+
+            <h2 class="form-section-title">03. Your advertising material</h2>
+
+            <div class="video-section">
+                <h3>✦ Your advertising video</h3>
+                <p>Already have a video? Share its link so our team can review it.</p>
+
+                <div class="form-group">
+                    <label for="videoLink">Video Link (Optional)</label>
+                    <input
+                        type="url"
+                        id="videoLink"
+                        placeholder="https://drive.google.com/..."
+                    >
+                    <span class="form-help">
+                        Paste a Google Drive, YouTube or other accessible video link.
+                        Make sure the link allows our team to view the video.
+                    </span>
+                </div>
             </div>
 
             <div class="form-group">
@@ -201,8 +292,10 @@
         </form>
 
     </main>
-<<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="campaign.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="campaign.js"></script>
+
 </body>
 </html>

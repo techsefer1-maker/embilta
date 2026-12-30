@@ -1,9 +1,10 @@
+
 const campaignForm = document.querySelector("#campaignForm");
+
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-
 
 campaignForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -16,6 +17,7 @@ campaignForm.addEventListener("submit", async function (event) {
         objective: document.querySelector("#objective").value,
         budget: Number(document.querySelector("#budget").value),
         audience: document.querySelector("#audience").value.trim(),
+        videoLink: document.querySelector("#videoLink").value.trim(),
         details: document.querySelector("#details").value.trim()
     };
 
@@ -32,28 +34,53 @@ campaignForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    const { error } = await supabaseClient
-    .from("campaign_requests")
-    .insert([{
-        customer_name: campaign.customerName,
-        phone: campaign.phone,
-        business_name: campaign.businessName,
-        platform: campaign.platform,
-        objective: campaign.objective,
-        budget_etb: campaign.budget,
-        audience: campaign.audience,
-        details: campaign.details
-    }]);
+    if (campaign.videoLink) {
+        try {
+            new URL(campaign.videoLink);
+        } catch {
+            alert("Please enter a valid video link.");
+            return;
+        }
+    }
 
-if (error) {
-    console.error("Submission failed:", error.message);
-    alert("Sorry! Your request could not be submitted. Please try again.");
-    return;
-}
-    alert(
-        "Thank you, " + campaign.customerName +
-        "! Your campaign request has been prepared. Embilta will review it."
-    );
+    const submitButton = campaignForm.querySelector(".submit-campaign");
 
-    campaignForm.reset();
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const campaignId = crypto.randomUUID();
+
+        const { error } = await supabaseClient
+            .from("campaign_requests")
+            .insert([{
+                id: campaignId,
+                customer_name: campaign.customerName,
+                phone: campaign.phone,
+                business_name: campaign.businessName,
+                platform: campaign.platform,
+                objective: campaign.objective,
+                budget_etb: campaign.budget,
+                audience: campaign.audience,
+                video_link: campaign.videoLink || null,
+                details: campaign.details
+            }]);
+
+        if (error) throw error;
+
+        window.location.href =
+            "payment.html?campaign_id=" +
+            encodeURIComponent(campaignId);
+
+    } catch (error) {
+        console.error("Submission failed:", error);
+
+        alert(
+            "Sorry! Your request could not be submitted. " +
+            error.message
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Campaign Request ↗";
+    }
 });

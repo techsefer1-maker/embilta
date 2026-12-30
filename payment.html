@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Payments | Embilta</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .payment-page {
+            max-width: 850px;
+            margin: 45px auto 80px;
+            padding: 0 22px;
+        }
+
+        .payment-heading { margin-bottom: 30px; }
+
+        .payment-heading h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            margin: 10px 0;
+        }
+
+        .payment-heading p, .payment-note {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .payment-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 22px;
+        }
+
+        .payment-card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .payment-method {
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #101827;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-method input {
+            accent-color: var(--gold);
+            width: 17px;
+            height: 17px;
+        }
+
+        .payment-method label {
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .payment-field { margin-bottom: 20px; }
+
+        .payment-field label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+            font-weight: 650;
+        }
+
+        .payment-field input {
+            width: 100%;
+            padding: 14px;
+            background: #0b1120;
+            border: 1px solid #30405a;
+            border-radius: 8px;
+            color: white;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .account-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 22px;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            background: rgba(214, 173, 96, 0.07);
+        }
+
+        .account-panel.visible { display: block; }
+
+        .account-panel h3 {
+            color: var(--gold);
+            margin-bottom: 17px;
+            font-size: 16px;
+        }
+
+        .account-detail {
+            margin-bottom: 16px;
+        }
+
+        .account-detail small {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .account-detail strong {
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-account {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--gold);
+            color: #101827;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .account-unavailable {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .receipt-upload {
+            display: block;
+            padding: 30px 15px;
+            text-align: center;
+            border: 1px dashed var(--gold);
+            border-radius: 12px;
+            background: rgba(214, 173, 96, 0.05);
+            cursor: pointer;
+        }
+
+        .receipt-upload strong {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 7px;
+        }
+
+        .receipt-upload small { color: var(--muted); }
+
+        .receipt-upload input {
+            margin-top: 15px;
+            max-width: 100%;
+            font-size: 12px;
+        }
+
+        .payment-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold);
+            color: #101827;
+            border: 0;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .payment-submit:hover { background: var(--gold-light); }
+
+        .payment-warning {
+            padding: 15px;
+            background: rgba(214, 173, 96, 0.08);
+            border: 1px solid rgba(214, 173, 96, 0.2);
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-card { padding: 22px 17px; }
+            .payment-methods { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="campaign-header">
+    <a href="index.html" class="logo">
+        <span class="logo-symbol">እ</span>
+        <span>EMBILTA</span>
+    </a>
+    <a href="index.html" class="back-link">← Back Home</a>
+</header>
+
+<main class="payment-page">
+
+    <div class="payment-heading">
+        <span class="eyebrow">SECURE PAYMENT SUBMISSION</span>
+        <h1>Complete Your Payment.</h1>
+        <p>Select your payment method and follow the account instructions.</p>
+    </div>
+
+    <form id="paymentForm">
+
+        <section class="payment-card">
+            <h2>01. Campaign information</h2>
+
+            <div class="payment-field">
+                <label for="customerPhone">Your registered phone number</label>
+                <input type="tel" id="customerPhone" placeholder="+251..." required>
+            </div>
+
+            <div class="payment-field">
+                <label for="campaignReference">Campaign reference</label>
+                <input type="text" id="campaignReference" placeholder="Enter your campaign ID">
+            </div>
+
+            <div class="payment-field">
+                <label for="paymentAmount">Amount transferred (ETB)</label>
+                <input type="number" id="paymentAmount" min="1" placeholder="Enter amount" required>
+            </div>
+        </section>
+
+        <section class="payment-card">
+            <h2>02. Choose your payment method</h2>
+
+            <div class="payment-methods">
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="telebirr" value="Telebirr" required>
+                    <label for="telebirr">Telebirr</label>
+                </div>
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="cbeBirr" value="CBE Birr">
+                    <label for="cbeBirr">CBE Birr</label>
+                </div>
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="cbe" value="Commercial Bank of Ethiopia">
+                    <label for="cbe">Commercial Bank of Ethiopia</label>
+                </div>
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="abyssinia" value="Bank of Abyssinia">
+                    <label for="abyssinia">Bank of Abyssinia</label>
+                </div>
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="dashen" value="Dashen Bank">
+                    <label for="dashen">Dashen Bank</label>
+                </div>
+
+                <div class="payment-method">
+                    <input type="radio" name="paymentMethod" id="other" value="Other Bank Transfer">
+                    <label for="other">Other Bank Transfer</label>
+                </div>
+
+            </div>
+
+            <div id="accountPanel" class="account-panel" aria-live="polite">
+                <h3 id="accountTitle">Payment account</h3>
+
+                <div class="account-detail">
+                    <small>ACCOUNT HOLDER</small>
+                    <strong id="accountHolder">Mubarek Hussen</strong>
+                </div>
+
+                <div class="account-detail">
+                    <small>ACCOUNT NUMBER / PHONE</small>
+                    <strong id="accountNumber"></strong>
+                </div>
+
+                <button type="button" id="copyAccount" class="copy-account">
+                    Copy Account Number
+                </button>
+            </div>
+
+            <div class="payment-warning">
+                Transfer only to the account displayed above. Check the account holder before confirming your transfer.
+            </div>
+        </section>
+
+        <section class="payment-card">
+            <h2>03. Upload transfer proof</h2>
+
+            <div class="payment-field">
+                <label for="receipt">Payment receipt screenshot</label>
+
+                <label class="receipt-upload" for="receipt">
+                    <strong>＋ Choose receipt screenshot</strong>
+                    <small>PNG, JPG or JPEG · Maximum 5 MB</small>
+                    <input type="file" id="receipt" accept="image/png,image/jpeg" required>
+                </label>
+            </div>
+
+            <div class="payment-field">
+                <label for="transactionReference">Transaction reference (optional)</label>
+                <input type="text" id="transactionReference" placeholder="Enter transaction ID">
+            </div>
+        </section>
+
+        <button type="submit" class="payment-submit">
+            Submit Payment for Verification ↗
+        </button>
+
+        <p class="payment-note" style="text-align:center; margin-top:15px;">
+            Your payment is not confirmed until an Embilta administrator verifies it.
+        </p>
+
+    </form>
+</main>
+
+<script>
+    const paymentAccounts = {
+        "Telebirr": "0907333862",
+        "Commercial Bank of Ethiopia": "1000480948231",
+        "Bank of Abyssinia": "98723765",
+        "Dashen Bank": "5444116685011"
+    };
+
+    const accountPanel = document.querySelector("#accountPanel");
+    const accountTitle = document.querySelector("#accountTitle");
+    const accountNumber = document.querySelector("#accountNumber");
+    const copyAccount = document.querySelector("#copyAccount");
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+        input.addEventListener("change", () => {
+            const method = input.value;
+            const number = paymentAccounts[method];
+
+            accountPanel.classList.add("visible");
+            accountTitle.textContent = method;
+
+            if (number) {
+                accountNumber.textContent = number;
+                copyAccount.style.display = "inline-block";
+                copyAccount.textContent = "Copy Account Number";
+            } else {
+                accountNumber.textContent =
+                    "Account details are not available yet. Please contact Embilta.";
+                copyAccount.style.display = "none";
+            }
+        });
+    });
+
+    copyAccount.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(accountNumber.textContent);
+            copyAccount.textContent = "Copied!";
+        } catch {
+            alert("Please copy this number manually: " + accountNumber.textContent);
+        }
+    });
+
+    // Automatically fill campaign reference from the campaign request URL.
+    const campaignId = new URLSearchParams(window.location.search).get("campaign_id");
+
+    if (campaignId) {
+        document.querySelector("#campaignReference").value = campaignId;
+        document.querySelector("#campaignReference").readOnly = true;
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="payment.js"></script>
+
+</body>
+</html>

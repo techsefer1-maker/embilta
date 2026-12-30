@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +7,8 @@
     <title>Embilta Admin Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-    
 <body>
-
     <div class="admin-layout">
 
         <aside class="admin-sidebar">
@@ -20,12 +18,9 @@
             </div>
 
             <nav>
-                <a href="admin-dashboard.html" class="active">
-                    Overview
-                </a>
-                <a href="#campaigns">
-                    Campaign Requests
-                </a>
+                <a href="admin-dashboard.html" class="active">Overview</a>
+                <a href="#campaigns">Campaign Requests</a>
+                <a href="#payments">Payment Management</a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -46,9 +41,10 @@
 
             <section class="admin-welcome">
                 <h2>Welcome back, Founder.</h2>
-                <p>Manage your advertising campaigns from one place.</p>
+                <p>Manage your advertising campaigns and payments from one place.</p>
             </section>
 
+            <!-- CAMPAIGN STATISTICS -->
             <section class="admin-stats">
                 <article class="stat-card">
                     <p>Total Requests</p>
@@ -66,32 +62,82 @@
                 </article>
             </section>
 
+            <!-- CAMPAIGN MANAGEMENT -->
             <section class="admin-campaigns" id="campaigns">
+
                 <div class="section-heading">
                     <div>
                         <p>MANAGEMENT</p>
                         <h2>Campaign Requests</h2>
                     </div>
+
                     <span id="requestCount">Loading...</span>
                     <button id="refreshButton">Refresh Requests</button>
                 </div>
 
                 <input
-    type="text"
-    id="campaignSearch"
-    placeholder="Search by customer, business, or phone..."
->
+                    type="text"
+                    id="campaignSearch"
+                    placeholder="Search by customer, business, or phone..."
+                >
 
-<select id="statusFilter">
-    <option value="all">All Campaigns</option>
-    <option value="pending">Pending</option>
-    <option value="reviewing">Reviewing</option>
-    <option value="approved">Approved</option>
-    <option value="rejected">Rejected</option>
-    <option value="completed">Completed</option>
-</select>
->
+                <select id="statusFilter">
+                    <option value="all">All Campaigns</option>
+                    <option value="pending">Pending</option>
+                    <option value="reviewing">Reviewing</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="completed">Completed</option>
+                </select>
+
                 <div id="campaignList"></div>
+
+            </section>
+
+            <!-- PAYMENT MANAGEMENT -->
+            <section class="admin-campaigns" id="payments">
+
+                <div class="section-heading">
+                    <div>
+                        <p>FINANCIAL MANAGEMENT</p>
+                        <h2>Payment Submissions</h2>
+                    </div>
+
+                    <span id="paymentCount">Loading...</span>
+
+                    <button id="refreshPaymentsButton">
+                        Refresh Payments
+                    </button>
+                </div>
+
+                <div class="admin-stats">
+                    <article class="stat-card">
+                        <p>Pending Payments</p>
+                        <h2 id="pendingPayments">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Verified Payments</p>
+                        <h2 id="verifiedPayments">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Rejected Payments</p>
+                        <h2 id="rejectedPayments">0</h2>
+                    </article>
+                </div>
+
+                <select id="paymentStatusFilter">
+                    <option value="all">All Payments</option>
+                    <option value="pending">Pending</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <div id="paymentList">
+                    <p>Loading payment submissions...</p>
+                </div>
+
             </section>
 
         </main>
@@ -101,8 +147,6 @@
     <script src="config.js"></script>
     <script src="admin-dashboard.js"></script>
 
-
-
-
 </body>
 </html>
+```
